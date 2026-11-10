@@ -1,35 +1,40 @@
-from collections import defaultdict, deque
+from collections import deque
 
-def alienOrder(words):
-    # Step 1: Build graph
-    graph = defaultdict(set)
-    indegree = {c: 0 for word in words for c in word}
-    
+def alienDictionary(words):
+    adj = {char: set() for word in words for char in word}
+    in_degrees = {char: 0 for char in adj}
+
     for i in range(len(words) - 1):
         w1, w2 = words[i], words[i + 1]
-        # Check invalid case: prefix issue
-        if len(w1) > len(w2) and w1.startswith(w2):
+        min_len = min(len(w1), len(w2))
+
+        if len(w1) > len(w2) and w1[:min_len] == w2[:min_len]:
             return ""
-        for c1, c2 in zip(w1, w2):
-            if c1 != c2:
-                if c2 not in graph[c1]:
-                    graph[c1].add(c2)
-                    indegree[c2] += 1
-                break
-    
-    # Step 2: Topological sort (BFS)
-    queue = deque([c for c in indegree if indegree[c] == 0])
-    result = []
-    
+
+        for j in range(min_len):
+            if w1[j] != w2[j]:
+                if w2[j] not in adj[w1[j]]:
+                    adj[w1[j]].add(w2[j])
+                    in_degrees[w2[j]] += 1
+                break 
+
+    queue = deque([node for node in in_degrees if in_degrees[node] == 0])
+    res = []
+
     while queue:
-        c = queue.popleft()
-        result.append(c)
-        for nei in graph[c]:
-            indegree[nei] -= 1
-            if indegree[nei] == 0:
-                queue.append(nei)
-    
-    # Step 3: Check if valid ordering
-    if len(result) < len(indegree):
+        char = queue.popleft()
+        res.append(char)
+
+        for neighbor in adj[char]:
+            in_degrees[neighbor] -= 1
+            if in_degrees[neighbor] == 0:
+                queue.append(neighbor)
+
+    if len(res) != len(in_degrees):
         return ""
-    return "".join(result)
+
+    return "".join(res)
+
+
+words = ["baa","abcd","abca","cab","cad"]
+print(alienDictionary(words))
