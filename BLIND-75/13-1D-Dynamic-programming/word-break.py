@@ -13,4 +13,8 @@ def wordBreak(s, wordDict):
                 dp[i] = True
                 break
 
+    print(dp)
+
     return dp[n]
+
+print(wordBreak("applepenapple", ["apple", "pen"]))

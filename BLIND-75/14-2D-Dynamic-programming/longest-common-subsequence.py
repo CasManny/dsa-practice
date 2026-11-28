@@ -14,6 +14,7 @@ def longest_common_subsequence(text1: str, text2: str) -> int:
             else:
                 # If they don't match, take the maximum of top or left cell
                 dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])
+    print(dp)
                 
     # The bottom-right corner holds the length of the LCS
     return dp[m][n]

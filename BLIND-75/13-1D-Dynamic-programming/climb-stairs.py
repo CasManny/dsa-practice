@@ -13,7 +13,7 @@ def climbStairs(n: int) -> int:  # Bottom-up DP approach
     dp[1], dp[2] = 1, 2
     
     # Fill the DP table from step 3 up to n
-    for i in range(3, n + 1):
+    for i in range(3, n + 1): 
         # Recurrence relation:
         # Ways to reach step i = ways to reach (i-1) + ways to reach (i-2)
         dp[i] = dp[i - 1] + dp[i - 2]

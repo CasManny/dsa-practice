@@ -1,8 +1,15 @@
-def decodeWays(s):
-    n = len(s)
-    dp = [0] * (n+ 1)
-    dp[n] = 1 
+def solution(a, b):
+    MASK = 0xFFFFFFFF
+    MAX = 0x7FFFFFFF
 
-    for i in range(n -1, -1, -1):
-        if s[i] != "0":
-            dp[i]
+    while b != 0:
+        carry = (a & b) << 1 
+        a = (a ^ b) & MASK
+        b = carry & MASK
+
+    if a <= MAX:
+        return a 
+
+    return ~( a ^ MASK)
+
+    

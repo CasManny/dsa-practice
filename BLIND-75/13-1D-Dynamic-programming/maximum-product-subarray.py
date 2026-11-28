@@ -2,7 +2,7 @@ class Solution:
     def maxProductSubArray(self, nums):
         maxProd = minProd = result = nums[0]
 
-        for num in nums:
+        for num in nums[1:]:
             if num < 0:
                 maxProd, minProd = minProd, maxProd
 
