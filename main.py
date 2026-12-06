@@ -1,23 +1,21 @@
-def solution(a, b):
-    while b:
-        carry = (a & b) << 1 
-        a = a ^ b 
-        b = carry 
+def setZeroes(matrix):
+    row = set()
+    col = set()
 
-    return a 
+    ROWS= len(matrix)
+    COLS = len(matrix[0])
 
-class MSolution:
-    def getSum(self, a: int, b: int) -> int:
-        MASK = 0xFFFFFFFF
-        MAX = 0x7FFFFFFF
+    for r in range(ROWS):
+        for c in range(COLS):
+            if matrix[r][c] == 0:
+                row.add(r)
+                col.add(c)
 
-        while b != 0:
-            carry = (a & b) << 1
 
-            a = (a ^ b) & MASK
-            b = carry & MASK
+    for r in range(ROWS):
+        for c in range(COLS):
+            if r in row or c in col:
+                matrix[r][c] = 0 
 
-        if a <= MAX:
-            return a
 
-        return ~(a ^ MASK)
+    

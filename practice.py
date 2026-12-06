@@ -1,15 +1,35 @@
-def solution(a, b):
-    MASK = 0xFFFFFFFF
-    MAX = 0x7FFFFFFF
+def solution(matrix):
+    result = []
+    top = 0 
+    bottom = len(matrix) - 1
 
-    while b != 0:
-        carry = (a & b) << 1 
-        a = (a ^ b) & MASK
-        b = carry & MASK
+    left = 0 
+    right = len(matrix[0]) - 1
 
-    if a <= MAX:
-        return a 
+    while top <= bottom and left <= right:
+        for c in range(left, right + 1):
+            result.append(matrix[top][c])
 
-    return ~( a ^ MASK)
+        top += 1
 
-    
+        for r in range(top, bottom + 1):
+            result.append(matrix[r][right])
+
+        right -= 1
+
+        if top <= bottom:
+            for c in range(right, left - 1, -1):
+                result.append(matrix[bottom][c])
+            bottom -= 1
+
+
+        if left <= right:
+            for r in range(bottom, top - 1, -1):
+                result.append(matrix[r][left])
+
+            left += 1
+
+    return result
+
+
+
